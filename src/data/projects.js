@@ -15,8 +15,9 @@ export const projects = [
     title: "Meeting Intelligence Tracker",
     tech: "Python • OpenAI API • Pinecone • RAG • FastAPI • Streamlit",
     description:
-      "A RAG system that pulls decisions and action items out of meeting transcripts and answers questions across past meetings, with every answer backed by a verified quote. Available as a web app and a REST API.",
+      "Ask questions about meetings and get an answer with a quote you can check. Try it on 14 sample meetings or upload your own transcript. It also pulls out decisions and action items, and is available as a web app and a REST API.",
     github: "https://github.com/anula513/meeting-intelligence-tracker",
+    liveDemo: "https://meeting-intelligence-tracker-sarjxxv3vewemasxm6vpmd.streamlit.app/",
     cover: {
       src: "/meeting-tracker-demo.png",
       alt: "Meeting Intelligence Tracker answering \"Who owns the beta launch date?\" with \"Priya owns the beta launch date.\" and the verified quote \"I'll own the launch date.\"",
@@ -24,48 +25,83 @@ export const projects = [
     page: [
       {
         text:
-          "Teams make decisions in meetings and then lose track of them. This app extracts decisions and action items from meeting transcripts and lets you ask questions across past meetings. Every extracted item carries a quote from the transcript, and the code checks that the quote is really there.",
+          "Teams make decisions in meetings and then lose track of them. This app answers questions about meetings with a quote you can check, and pulls decisions and action items out of a transcript. Every quote must appear word for word in the transcript, and the code checks that. If a quote can't be verified, the app says so instead of guessing.",
       },
+      {
+        heading: "Two Ways to Try It",
+        list: [
+          "Sample meetings: ask about 14 AI-generated meetings, across all of them or one you pick, with example questions to start",
+          "Try your own meeting: upload a .txt transcript or paste one, then ask questions about it",
+        ],
+      },
+      { image: "/projects/mit-sample-tab.webp", alt: "Sample meetings tab with a meeting filter and example questions" },
+      {
+        heading: "Every Answer Gets a Trust Check",
+        list: [
+          "Verified: the quote was found word for word in a real transcript chunk",
+          "Unverified: the model gave a quote that isn't in the text, so the answer is flagged",
+          "Not found: the meetings don't contain the answer, and the app says so instead of guessing",
+        ],
+      },
+      {
+        heading: "Built for Real Users",
+        list: [
+          "Uploaded transcripts are searched in memory only. Nothing is saved, and it's gone when you close the tab",
+          "A clear notice tells users their text goes to OpenAI and asks them not to upload confidential meetings",
+          "Limits to control cost and abuse: 20,000 characters, 100 speaker turns, 10 questions per session, and a 1 MB file cap",
+          "The upload tab can be locked with an access code",
+        ],
+      },
+      { image: "/projects/mit-privacy.webp", alt: "Try your own meeting tab with a privacy notice and access code field" },
+      { image: "/projects/mit-upload.webp", alt: "Uploaded transcript prepared: 7 turns indexed, ready for questions" },
+      { image: "/projects/mit-own-answer.webp", alt: "Answer from an uploaded meeting with its verified source quote" },
       {
         heading: "Features",
         list: [
           "Decisions extracted with status (final, provisional, unresolved), condition, owner, and source quote",
-          "Action items listed separately from decisions",
+          "Action items with task, owner, and due date, listed separately from decisions",
           "Owners only filled in when someone actually takes the task",
-          "Ask questions across meetings and get an answer with a verified quote, or \"not found\"",
-          "Filter questions to one meeting and open the full transcript to check the source",
           "REST API with /health, /ask, and /extract endpoints",
-          "Clear errors when the AI service is busy or returns a bad response, instead of crashing",
+          "Clear errors when the AI service is busy (503) or returns a bad response (502), instead of crashing",
+        ],
+      },
+      {
+        heading: "How It Works",
+        list: [
+          "Transcripts are split into chunks, one per speaker turn",
+          "The speaker's name is added before embedding, so questions like \"What is Sam updating?\" match",
+          "Chunks are embedded with OpenAI and stored in Pinecone; uploaded meetings are searched in memory instead",
+          "The model answers only from the top matching chunks and must give a quote",
+          "Code checks the quote against the chunks and labels the answer verified, unverified, or not found",
+          "For extraction, the model returns decisions and action items in a strict Pydantic schema, and every quote is verified",
         ],
       },
       {
         heading: "Tech Stack",
         list: [
           "Python",
-          "OpenAI API (structured outputs) and embeddings",
+          "OpenAI API (structured outputs, text-embedding-3-small)",
           "Pinecone vector database",
-          "FastAPI and Uvicorn",
-          "Pydantic, pytest",
-          "Streamlit",
-        ],
-      },
-      {
-        heading: "How It Works",
-        list: [
-          "Transcripts are parsed and split into chunks by speaker turn",
-          "The model extracts decisions and action items as structured JSON",
-          "Code verifies every source quote appears in the transcript",
-          "Chunks are stored in Pinecone and retrieved to answer questions",
-          "FastAPI validates every request and response with Pydantic models",
-          "/extract also returns any quotes that failed verification, so nothing is hidden",
+          "FastAPI, Pydantic",
+          "Streamlit, hosted on Streamlit Community Cloud",
+          "pytest",
         ],
       },
       {
         heading: "Results",
         list: [
-          "Scored against hand-labeled answer keys, with a held-out test set",
-          "0 unverified quotes in every scored eval run",
-          "Speaker-aware chunking improved top-1 retrieval on held-out questions from 2/6 to 4/6",
+          "Measured against hand-labeled answer keys, with a held-out test set kept separate from tuning",
+          "Adding the speaker's name to each chunk improved top-1 retrieval on held-out questions from 2/6 to 4/6",
+          "All 3 questions with no answer in the meetings correctly returned \"not found\" in the latest run",
+          "The official held-out extraction result is reported as a fail (1 invented owner), not hidden",
+        ],
+      },
+      {
+        heading: "Limitations",
+        list: [
+          "Small evaluation sets (14 meetings, 23 retrieval questions), so one error moves the numbers a lot",
+          "A verified quote proves the words exist in a meeting, not that the answer is right",
+          "Transcripts are synthetic text, not audio, so real meetings will be messier",
         ],
       },
     ],
