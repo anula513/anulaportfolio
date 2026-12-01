@@ -265,6 +265,104 @@
   color: var(--black);
 }
 
+/* ── About ──────────────────────────────────────── */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.about .section-title {
+  margin: 0;
+}
+
+.about-text p {
+  font-size: 1.15rem;
+  color: #d9c9d2;
+  max-width: 38em;
+  margin: 0 0 20px;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Experience timeline ────────────────────────── */
+.timeline {
+  list-style: none;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0;
+  border-left: 2px solid var(--line);
+}
+
+.job {
+  position: relative;
+  padding: 0 0 44px 32px;
+}
+
+.job:last-child {
+  padding-bottom: 0;
+}
+
+/* Dot on the timeline line */
+.job::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--black);
+  border: 2px solid var(--pink);
+}
+
+.job:first-child::before {
+  background: var(--pink);
+}
+
+.job-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.job h3 {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.job-org {
+  color: var(--pink-soft);
+  font-weight: 600;
+  margin: 4px 0 0;
+}
+
+.job-dates {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 2px 0 0;
+  white-space: nowrap;
+}
+
+.job-points {
+  margin: 14px 0 0;
+  padding-left: 20px;
+}
+
+.job-points li {
+  color: #d9c9d2;
+  margin-bottom: 8px;
+}
+
+.job-points li::marker {
+  color: var(--pink);
+}
+
 /* ── Projects ───────────────────────────────────── */
 /* Featured: big screenshot left, text right. Others: a 2-column grid. */
 .featured {
@@ -321,6 +419,33 @@
 .pcard-desc {
   color: var(--muted);
   margin: 12px 0 14px;
+}
+
+.pcard-highlights {
+  margin: 0 0 16px;
+  padding-left: 18px;
+  font-size: 0.95rem;
+}
+
+.pcard-highlights li {
+  color: #d9c9d2;
+  margin-bottom: 6px;
+}
+
+.pcard-highlights li::marker {
+  color: var(--pink);
+}
+
+.other-title {
+  margin-top: 88px;
+}
+
+.pgrid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pgrid--three .pcard h3 {
+  font-size: 1.3rem;
 }
 
 .pcard-tech {
@@ -623,6 +748,12 @@
 }
 
 /* ── Responsive ─────────────────────────────────── */
+@media (max-width: 1100px) {
+  .pgrid--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 960px) {
   .pcard--wide {
     grid-template-columns: 1fr;
@@ -645,8 +776,14 @@
     width: 220px;
   }
 
-  .pgrid {
+  .pgrid,
+  .pgrid--three {
     grid-template-columns: 1fr;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 
   .section {
@@ -664,9 +801,21 @@
     font-size: 1.2rem;
   }
 
+  .nav-inner {
+    gap: 12px;
+  }
+
+  /* Five links don't fit on a phone: let the row scroll sideways */
+  .nav-links {
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0;
+  }
+
   .nav-links a {
     padding: 8px 6px;
     font-size: 0.85rem;
+    white-space: nowrap;
   }
 
   .layer {
@@ -684,5 +833,16 @@
   .pcard,
   .pcard--wide {
     padding: 12px 12px 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav-brand {
+    font-size: 1.05rem;
+  }
+
+  .nav-links a {
+    padding: 6px 4px;
+    font-size: 0.78rem;
   }
 }

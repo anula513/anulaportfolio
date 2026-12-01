@@ -18,6 +18,12 @@ export const projects = [
       "Ask questions about meetings and get an answer with a quote you can check. Try it on 14 sample meetings or upload your own transcript. It also pulls out decisions and action items, and is available as a web app and a REST API.",
     github: "https://github.com/anula513/meeting-intelligence-tracker",
     liveDemo: "https://meeting-intelligence-tracker-sarjxxv3vewemasxm6vpmd.streamlit.app/",
+    highlights: [
+      "RAG over 171 transcript chunks from 14 meetings in Pinecone, one chunk per speaker turn",
+      "Every answer must quote its source; code checks the quote word for word and labels it verified, unverified, or not found",
+      "Retrieval evaluated with hand-labeled answer keys: right chunk in the top 5 for 16 of 17 questions",
+      "FastAPI REST API (/ask, /extract) with Pydantic schemas and a 96-test pytest suite",
+    ],
     cover: {
       src: "/projects/mit-cover.webp",
       alt: "Meeting Intelligence Tracker sample meetings tab with a meeting filter and example questions",
@@ -114,6 +120,12 @@ export const projects = [
       "Fashion search that understands what shoppers mean, not just the words they type, plus recommendations for brand-new items with no purchase history. Built on H&M's real catalog and transactions.",
     github: "https://github.com/anula513/intent-aware-product-discovery",
     conceptQuery: "flowy dress for my Spain trip, no black",
+    highlights: [
+      "LLM turns a plain-English query into filters, exclusions, and a search phrase",
+      "Hybrid search: BM25 keyword search plus embeddings, merged with reciprocal rank fusion",
+      "Recommendations for new items with zero purchase history",
+      "Tested on a locked, held-out future week of real H&M purchases",
+    ],
     page: [
       {
         text:
@@ -266,6 +278,12 @@ export const projects = [
       "A job hunt tracker with a dashboard, an application pipeline, and target companies, synced across devices with Firebase.",
     github: "https://github.com/anula513/launchpad",
     liveDemo: "https://anula513.github.io/launchpad/",
+    highlights: [
+      "Multi-user app in vanilla JavaScript with Firebase Authentication",
+      "Firestore cloud sync, so data follows you across devices",
+      "Security rules allow reads and writes only when the signed-in user owns the data",
+      "Deployed on GitHub Pages",
+    ],
     cover: { src: "/projects/launchpad.webp", alt: "LaunchPad sign-in screen" },
     page: [
       {
@@ -311,5 +329,6 @@ export const skills = [
 
 export const getProject = (id) => projects.find((p) => p.id === id);
 export const hasPage = (p) => Boolean(p.page?.length);
-export const featured = projects.slice(0, 2);
-export const others = projects.slice(2);
+const FEATURED_IDS = ["meeting-intelligence-tracker", "intent-aware-product-discovery", "launchpad"];
+export const featured = FEATURED_IDS.map(getProject);
+export const others = projects.filter((p) => !FEATURED_IDS.includes(p.id));
