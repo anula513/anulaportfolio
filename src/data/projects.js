@@ -19,8 +19,8 @@ export const projects = [
     github: "https://github.com/anula513/meeting-intelligence-tracker",
     liveDemo: "https://meeting-intelligence-tracker-sarjxxv3vewemasxm6vpmd.streamlit.app/",
     cover: {
-      src: "/meeting-tracker-demo.png",
-      alt: "Meeting Intelligence Tracker answering \"Who owns the beta launch date?\" with \"Priya owns the beta launch date.\" and the verified quote \"I'll own the launch date.\"",
+      src: "/projects/mit-cover.webp",
+      alt: "Meeting Intelligence Tracker sample meetings tab with a meeting filter and example questions",
     },
     page: [
       {
@@ -34,7 +34,7 @@ export const projects = [
           "Try your own meeting: upload a .txt transcript or paste one, then ask questions about it",
         ],
       },
-      { image: "/projects/mit-sample-tab.webp", alt: "Sample meetings tab with a meeting filter and example questions" },
+      { image: "/meeting-tracker-demo.png", alt: "Answer to \"Who owns the beta launch date?\": \"Priya owns the beta launch date.\" with the verified quote \"I'll own the launch date.\"" },
       {
         heading: "Every Answer Gets a Trust Check",
         list: [
