@@ -53,8 +53,7 @@ export const projects = [
         ],
       },
       { image: "/projects/mit-privacy.webp", alt: "Try your own meeting tab with a privacy notice and access code field" },
-      { image: "/projects/mit-upload.webp", alt: "Uploaded transcript prepared: 7 turns indexed, ready for questions" },
-      { image: "/projects/mit-own-answer.webp", alt: "Answer from an uploaded meeting with its verified source quote" },
+      { image: "/projects/mit-own-answer.webp", alt: "Uploaded meeting named support-escalation, dated 2026-11-30, answering a question with its verified source quote" },
       {
         heading: "Features",
         list: [
