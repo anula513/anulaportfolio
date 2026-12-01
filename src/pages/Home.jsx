@@ -7,7 +7,6 @@ import { about, experience, links } from "../data/profile";
 const LINKEDIN = links.linkedin;
 const GITHUB = links.github;
 const EMAIL = `mailto:${links.email}`;
-const RESUME_REQUEST = `mailto:${links.email}?subject=${encodeURIComponent("Resume request")}`;
 
 // ── Project card ──────────────────────────────────
 // The whole card opens the project page. Featured cards lay out side by side.
@@ -63,6 +62,9 @@ export default function Home() {
             </p>
             <div className="hero-actions">
               <a className="btn btn--primary" href="#projects">View Projects</a>
+              <Link className="btn btn--ghost" to="/resume">
+                <FileText size={18} aria-hidden="true" /> Resume
+              </Link>
               <a className="icon-btn" href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub">
                 <Github size={20} aria-hidden="true" />
               </a>
@@ -160,15 +162,9 @@ export default function Home() {
             You can reach me through LinkedIn or email, or grab my resume.
           </p>
           <div className="contact-links">
-            {links.resume ? (
-              <a className="btn btn--primary" href={links.resume} download>
-                <FileText size={18} aria-hidden="true" /> Download Resume
-              </a>
-            ) : (
-              <a className="btn btn--primary" href={RESUME_REQUEST}>
-                <FileText size={18} aria-hidden="true" /> Request Resume
-              </a>
-            )}
+            <Link className="btn btn--primary" to="/resume">
+              <FileText size={18} aria-hidden="true" /> View Resume
+            </Link>
             <a className="btn btn--ghost" href={EMAIL}>
               <Mail size={18} aria-hidden="true" /> {links.email}
             </a>

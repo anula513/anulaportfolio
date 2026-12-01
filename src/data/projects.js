@@ -22,7 +22,7 @@ export const projects = [
       "RAG over 171 transcript chunks from 14 meetings in Pinecone, one chunk per speaker turn",
       "Every answer must quote its source; code checks the quote word for word and labels it verified, unverified, or not found",
       "Retrieval evaluated with hand-labeled answer keys: right chunk in the top 5 for 16 of 17 questions",
-      "FastAPI REST API (/ask, /extract) with Pydantic schemas and a 96-test pytest suite",
+      "FastAPI REST API (/ask, /extract) with Pydantic schemas and a 126-test pytest suite",
     ],
     cover: {
       src: "/projects/mit-cover.webp",

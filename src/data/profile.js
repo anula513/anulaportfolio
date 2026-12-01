@@ -4,9 +4,10 @@ export const links = {
   github: "https://github.com/anula513",
   linkedin: "https://www.linkedin.com/in/anuladinesh",
   email: "adinesh5@asu.edu",
-  // Put the resume PDF in /public and set its path here, e.g. "/Anula_Dinesh_Resume.pdf".
-  // While it's null, the Resume button asks for the resume by email instead.
-  resume: null,
+  // To update the resume: replace public/Anula_Dinesh_Resume.pdf and
+  // public/resume-preview.webp (an image of the page, shown on the Resume page).
+  resume: "/Anula_Dinesh_Resume.pdf",
+  resumePreview: "/resume-preview.webp",
 };
 
 export const about = [

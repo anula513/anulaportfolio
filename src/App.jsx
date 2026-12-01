@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import ProjectPage from "./pages/ProjectPage";
+import ResumePage from "./pages/ResumePage";
 import "./App.css";
 
 // On a page change, jump to the #section in the URL if there is one,
@@ -27,6 +28,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/projects/:id" element={<ProjectPage />} />
+        <Route path="/resume" element={<ResumePage />} />
       </Routes>
     </BrowserRouter>
   );

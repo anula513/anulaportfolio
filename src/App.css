@@ -747,6 +747,38 @@
   border: 1px solid var(--line);
 }
 
+/* ── Resume page ────────────────────────────────── */
+.resume-page {
+  max-width: 940px;
+}
+
+.resume-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.resume-head .page-links {
+  margin-top: 0;
+}
+
+/* The resume as a sheet of paper */
+.resume-sheet {
+  display: block;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line), 0 30px 80px -20px var(--pink-glow);
+}
+
+.resume-sheet img {
+  width: 100%;
+  height: auto;
+}
+
 /* ── Responsive ─────────────────────────────────── */
 @media (max-width: 1100px) {
   .pgrid--three {
