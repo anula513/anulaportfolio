@@ -38,12 +38,14 @@ export const experience = [
     ],
   },
   {
-    role: "Programming Intern",
-    org: "HEXR Factory Immersive Pvt. Ltd. (VR/XR)",
+    role: "AI Programming Intern",
+    org: "HEXR Factory Immersive Pvt. Ltd.",
     dates: "May 2024 – Jul 2024",
     points: [
-      "Tested and debugged Java applications in an iterative QA cycle, tracing defects to their root cause before they reached later stages.",
-      "Built and tested responsive web components in HTML, CSS, and JavaScript across agile sprints with peer code review.",
+      "Explored LLM API integration in software applications, including API requests, prompt design and response processing for AI-assisted functionality.",
+      "Evaluated AI-generated responses for accuracy, consistency and relevance to identify prompt and reliability improvements.",
+      "Explored LLMOps practices including API error handling, response validation and testing to support reliable AI application workflows.",
+      "Tested and debugged Java applications, investigated software defects and collaborated with developers during iterative development.",
     ],
   },
 ];
